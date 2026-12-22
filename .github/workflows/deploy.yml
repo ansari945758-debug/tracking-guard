@@ -31,6 +31,20 @@ jobs:
             fi
           fi
           ls -la _site
+      - name: Fix absolute paths for Pages subpath
+        run: |
+          python3 - <<'PY'
+          import os, re
+          for root, dirs, files in os.walk('_site'):
+              for f in files:
+                  if f.endswith('.html'):
+                      p = os.path.join(root, f)
+                      depth = os.path.relpath(root, '_site')
+                      prefix = './' if depth == '.' else '../' * len(depth.split(os.sep))
+                      s = open(p, encoding='utf-8', errors='ignore').read()
+                      s = re.sub(r'(href|src|action)="/(?!/)', r'\1="' + prefix, s)
+                      open(p, 'w', encoding='utf-8').write(s)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
