@@ -35,24 +35,19 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re
-          tops = sorted(os.listdir('_site'))
-          seg = '|'.join(re.escape(t) for t in tops)
-          gen_pat = re.compile(r'''(?<![\w./-])/(''' + seg + r''')(?=[/"'`?#\s<>])''')
-          tpl_pat = re.compile(r'''(?<![\w./-])/\$\{''')
-          root_pat = re.compile(r'''(["'`])/(?=[#?"'`])''')
+          shim = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&h.charAt(1)!=="/"&&h.indexOf("/tracking-guard/")!==0){a.setAttribute("href","/tracking-guard"+h);}},true);</script>'
           for root, dirs, files in os.walk('_site'):
               for f in files:
-                  if f.endswith(('.html', '.js')):
+                  if f.endswith('.html'):
                       p = os.path.join(root, f)
                       depth = os.path.relpath(root, '_site')
                       prefix = './' if depth == '.' else '../' * len(depth.split(os.sep))
                       s = open(p, encoding='utf-8', errors='ignore').read()
-                      if f.endswith('.html'):
-                          s = re.sub(r'(href|src|action)="/(?!/)', r'\1="' + prefix, s)
-                      s = gen_pat.sub(r'/tracking-guard/\1', s)
-                      s = tpl_pat.sub(r'/tracking-guard/${', s)
-                      s = root_pat.sub(r'\1/tracking-guard/', s)
-                      s = s.replace('/tracking-guard/tracking-guard/', '/tracking-guard/')
+                      s = re.sub(r'(href|src|action)="/(?!/)', r'\1="' + prefix, s)
+                      if '</body>' in s:
+                          s = s.replace('</body>', shim + '</body>', 1)
+                      else:
+                          s = s + shim
                       open(p, 'w', encoding='utf-8').write(s)
           PY
       - uses: actions/configure-pages@v5
