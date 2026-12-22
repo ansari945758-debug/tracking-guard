@@ -35,7 +35,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re
-          shim = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&h.charAt(1)!=="/"&&h.indexOf("/tracking-guard/")!==0){a.setAttribute("href","/tracking-guard"+h);}},true);</script>'
+          ver = os.environ.get('GITHUB_SHA', 'dev')[:7]
+          shim = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!h)return;var o=h;h=h.replace(/^(\.\/)?tracking-guard\//,"/tracking-guard/");h=h.replace(/^(\/tracking-guard)+\//,"/tracking-guard/");if(h.charAt(0)==="/"&&h.charAt(1)!=="/"&&h.indexOf("/tracking-guard/")!==0){h="/tracking-guard"+h;}if(h!==o)a.setAttribute("href",h);},true);</script>'
           for root, dirs, files in os.walk('_site'):
               for f in files:
                   if f.endswith('.html'):
@@ -44,6 +45,7 @@ jobs:
                       prefix = './' if depth == '.' else '../' * len(depth.split(os.sep))
                       s = open(p, encoding='utf-8', errors='ignore').read()
                       s = re.sub(r'(href|src|action)="/(?!/)', r'\1="' + prefix, s)
+                      s = re.sub(r'((?:src|href)="[^"]+\.(?:js|css))"', r'\1?v=' + ver + '"', s)
                       if '</body>' in s:
                           s = s.replace('</body>', shim + '</body>', 1)
                       else:
