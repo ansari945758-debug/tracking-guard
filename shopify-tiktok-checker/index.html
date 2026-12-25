@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify &amp; TikTok Pixel Checker – Free Tool | Tracking Guard</title>
+<meta name="description" content="Free Shopify and TikTok pixel checker. Verify Shopify signals, TikTok pixel ID, page and commerce events, duplicates, GA4, GTM and Meta tracking in seconds.">
+<link rel="canonical" href="https://tracking-guard.com/shopify-tiktok-checker/">
+<meta property="og:title" content="Shopify &amp; TikTok Pixel Checker | Tracking Guard">
+<meta property="og:description" content="Check your Shopify store and TikTok pixel setup free — no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tracking-guard.com/shopify-tiktok-checker/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shopify & TikTok Pixel Checker","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"},"url":"https://tracking-guard.com/shopify-tiktok-checker/"}</script>
+<style>
+:root{--bg:#f4f6fb;--ink:#14213d;--mut:#5b6b82;--brand:#f5a400;--dark:#0d1b2e;--ok:#0a7d42;--warn:#b45309;--bad:#b42318;--card:#fff;--line:#dbe2ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--dark);color:#fff;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-weight:600}header nav{display:flex;gap:16px;flex-wrap:wrap}header nav a{font-weight:500;opacity:.92}.logo{font-size:20px}.logo b{color:var(--brand)}
+main{max-width:980px;margin:0 auto;padding:28px 18px 56px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0}.hero p{color:var(--mut);max-width:760px;font-size:18px}.badge{display:inline-block;background:#fff3d6;color:#7a5200;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 8px 24px rgba(13,27,46,.06)}label{font-weight:700;display:block;margin:14px 0 6px}input,textarea{width:100%;padding:13px 14px;border:1px solid #b9c4d6;border-radius:10px;font:inherit}textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:10px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--brand);color:#1a1200}.ghost{background:#eaf0fa;color:var(--ink)}button:disabled{opacity:.55;cursor:wait}.small{font-size:13px;color:var(--mut)}
+#status{margin-top:14px;font-weight:700}.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),#e5eaf3 0);font-size:28px;font-weight:900}.ring span{background:#fff;width:80px;height:80px;border-radius:50%;display:grid;place-items:center}
+.check{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fbfcfe}.check h3{margin:0 0 4px;font-size:17px}.check p{margin:3px 0;color:var(--mut)}.pill{float:right;font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px}.pass{background:#dcf5e7;color:var(--ok)}.warn{background:#fef0c7;color:var(--warn)}.fail{background:#fee4e2;color:var(--bad)}code{background:#eef2f8;padding:1px 5px;border-radius:5px;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.grid .card{margin:0}footer{background:var(--dark);color:#cbd5e1;padding:26px 20px;text-align:center}footer a{color:#fff}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">Tracking<b>Guard</b></a><nav aria-label="Main"><a href="/free-tools/">Free Tools</a><a href="/full-tracking-scan/">Full Tracking Scan</a><a href="/meta-pixel-checker/">Meta Pixel Checker</a><a href="/shopify-tiktok-checker/" aria-current="page">Shopify &amp; TikTok Checker</a></nav></header>
+<main>
+<section class="hero"><span class="badge">Free · No signup · Instant report</span><h1>Shopify &amp; TikTok Pixel Checker</h1><p>Verify that a Shopify store is detectable and its TikTok pixel is installed correctly — pixel ID, page view, commerce events and duplicate-pixel risks — with clear fixes for every issue.</p></section>
+<section class="card" aria-labelledby="run-h"><h2 id="run-h">Run a check</h2>
+<label for="url">Store URL</label><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="https://your-store.com" aria-describedby="url-help">
+<p class="small" id="url-help">We read the public homepage HTML only. If the store blocks direct browser access, a public read-only proxy is tried; never enter passwords or private URLs.</p>
+<label for="html">Or paste page HTML (most reliable)</label><textarea id="html" placeholder="Paste homepage HTML here — it stays in your browser and is never uploaded." spellcheck="false"></textarea>
+<div class="row"><button class="primary" id="run" type="button">Check Shopify &amp; TikTok</button><button class="ghost" id="sample" type="button">Try sample store</button><button class="ghost" id="clear" type="button">Clear</button></div>
+<p id="status" role="status" aria-live="polite"></p></section>
+<section class="card" id="results" hidden aria-labelledby="res-h"><div class="score"><div class="ring" id="ring"><span id="score">0</span></div><div><h2 id="res-h">Results</h2><p id="summary"></p><div class="row"><button class="ghost" id="copy" type="button">Copy report</button></div></div></div><div id="checks"></div>
+<p class="small">Scope note: this checks homepage HTML. Checkout-only events, Shopify customer events / web pixels loaded after consent, and TikTok Events API (server-side) events cannot be confirmed from homepage HTML alone — verify those in TikTok Events Manager test events.</p></section>
+<section class="grid"><div class="card"><h2>What we check</h2><p>Shopify CDN and theme signals, TikTok loader and pixel ID, <code>ttq.page()</code>, ViewContent / AddToCart / InitiateCheckout / Purchase events, duplicate pixels, plus GA4, GTM and Meta cross-checks.</p></div>
+<div class="card"><h2>Common fixes</h2><p>Install TikTok through Shopify's official TikTok app or one tag manager only, keep a single pixel ID, fire commerce events once, and test in TikTok Events Manager before scaling ads.</p></div>
+<div class="card"><h2>Need a full audit?</h2><p>Run the <a href="/full-tracking-scan/">Full Tracking Scan</a> for GA4, Google Ads, Meta and consent checks across your whole setup.</p></div></section>
+</main>
+<footer>Tracking Guard — free tracking tools. <a href="/">Home</a> · <a href="/free-tools/">Free tools</a></footer>
+<script>
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var lastReport='';
+function uniq(a){return Array.from(new Set(a))}
+function all(re,s){var out=[],m;re.lastIndex=0;while((m=re.exec(s))!==null){out.push(m[1]||m[0]);if(m.index===re.lastIndex)re.lastIndex++}return uniq(out)}
+function normalizeUrl(v){v=(v||'').trim();if(!v)return null;if(!/^https?:\/\//i.test(v))v='https://'+v;var u=new URL(v);if(u.protocol!=='http:'&&u.protocol!=='https:')throw new Error('Only http or https URLs are supported.');if(u.username||u.password)throw new Error('Remove any username or password from the URL.');return u}
+function fetchText(url,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);return fetch(url,{signal:c.signal,redirect:'follow'}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).catch(function(e){clearTimeout(t);throw e})}
+function looksHtml(s){return typeof s==='string'&&s.length>200&&/<(html|head|body|script|div)[\s>]/i.test(s)}
+function getHtml(u){var target=u.href;var tries=[target,'https://api.allorigins.win/raw?url='+encodeURIComponent(target),'https://corsproxy.io/?url='+encodeURIComponent(target)];var i=0;function next(){if(i>=tries.length)return Promise.reject(new Error('Could not read that URL (the store may block automated access). Paste the homepage HTML instead — that always works.'));return fetchText(tries[i++],15000).then(function(s){if(!looksHtml(s))return next();return s}).catch(next)}return next()}
+function analyze(html,url){
+ var s=html||'';var checks=[];var score=0;
+ function add(name,state,detail,fix,pts){checks.push({name:name,state:state,detail:detail,fix:fix});if(state==='pass')score+=pts;else if(state==='warn')score+=Math.round(pts/2)}
+ var shopSignals=[];
+ if(/cdn\.shopify\.com|cdn\.shopifycdn\.net/i.test(s))shopSignals.push('Shopify CDN');
+ if(/Shopify\.theme|Shopify\.shop|ShopifyAnalytics/i.test(s))shopSignals.push('Shopify theme/analytics object');
+ if(/\.myshopify\.com/i.test(s))shopSignals.push('myshopify.com domain');
+ if(/web-pixels-manager|shopifycloud|Shopify\.routes/i.test(s))shopSignals.push('Shopify web pixels / routes');
+ add('Shopify store detected',shopSignals.length?'pass':'fail',shopSignals.length?('Signals found: '+shopSignals.join(', ')+'.'):'No Shopify signals found in this HTML.',shopSignals.length?'':'Confirm this is the live Shopify storefront (not a landing page on another platform) and paste the homepage HTML.',20);
+ var secure=!url||url.protocol==='https:';
+ add('Secure connection (HTTPS)',secure?'pass':'fail',url?('Checked URL uses '+url.protocol.replace(':','').toUpperCase()+'.'):'Pasted HTML — HTTPS not verified.',secure?'':'Install an SSL certificate and redirect all traffic to HTTPS; ad platforms require it.',10);
+ var loader=/analytics\.tiktok\.com|ttq\.load\s*\(|TiktokAnalyticsObject/i.test(s);
+ add('TikTok pixel loader',loader?'pass':'fail',loader?'TikTok pixel code found on the page.':'No TikTok pixel loader found.',loader?'':'Install TikTok via Shopify official TikTok app (Sales channels) or add the pixel once through your tag manager.',20);
+ var ids=all(/ttq\.load\s*\(\s*['"]([A-Za-z0-9_-]{8,})['"]/g,s);
+ add('TikTok pixel ID',ids.length===1?'pass':(ids.length>1?'warn':'fail'),ids.length?('Pixel ID(s): '+ids.join(', ')):'No pixel ID found in a ttq.load() call. It may load via Shopify customer events, which homepage HTML cannot confirm.',ids.length===1?'':'Keep exactly one TikTok pixel ID and confirm it matches TikTok Events Manager.',15);
+ var pageEvent=/ttq\.page\s*\(/i.test(s);
+ add('TikTok page view event',pageEvent?'pass':'warn',pageEvent?'ttq.page() found.':'ttq.page() not found in homepage HTML (it may fire from Shopify customer events).',pageEvent?'':'Ensure a page view fires on every page, then confirm it in TikTok Events Manager test events.',10);
+ var events=all(/ttq\.track\s*\(\s*['"]([A-Za-z]+)['"]/g,s);
+ var commerce=events.filter(function(e){return ['ViewContent','AddToCart','InitiateCheckout','Purchase','CompletePayment','PlaceAnOrder'].indexOf(e)>-1});
+ add('TikTok commerce events',commerce.length?'pass':'warn',events.length?('Events in HTML: '+events.join(', ')+'.'):'No ttq.track() commerce events in homepage HTML. Product, cart and checkout events may be sent by the TikTok app / Events API instead.',commerce.length?'':'Verify ViewContent, AddToCart, InitiateCheckout and Purchase in TikTok Events Manager with a real test order.',15);
+ var loads=(s.match(/ttq\.load\s*\(/g)||[]).length;
+ add('No duplicate TikTok pixel',loads<=1?'pass':'warn',loads+' ttq.load() call(s) found.',loads<=1?'':'Remove duplicate installs (app + manual code + tag manager) so events are not double-counted.',5);
+ var others=[];var ga=all(/\b(G-[A-Z0-9]{6,})\b/g,s);var gtm=all(/\b(GTM-[A-Z0-9]{5,})\b/g,s);var meta=all(/fbq\s*\(\s*['"]init['"]\s*,\s*['"](\d{8,})['"]/g,s);
+ if(ga.length)others.push('GA4 '+ga.join(', '));if(gtm.length)others.push('GTM '+gtm.join(', '));if(meta.length)others.push('Meta pixel '+meta.join(', '));
+ add('Other tracking cross-check',others.length?'pass':'warn',others.length?others.join(' · '):'No GA4, GTM or Meta pixel found in homepage HTML.',others.length?'':'Add GA4 (and GTM if used) so TikTok results can be cross-checked against store analytics.',5);
+ return {score:Math.min(100,score),checks:checks,ids:ids,events:events,shopSignals:shopSignals};
+}
+function render(r,source){
+ $('results').hidden=false;$('score').textContent=r.score;$('ring').style.setProperty('--p',r.score);
+ var verdict=r.score>=85?'Excellent — Shopify and TikTok look correctly installed.':r.score>=60?'Good start — fix the warnings below before scaling ads.':r.score>=35?'Needs work — key Shopify or TikTok signals are missing.':'Not detected — Shopify/TikTok tracking was not found in this HTML.';
+ $('summary').textContent=verdict+' Source: '+source+'.';
+ var box=$('checks');box.textContent='';
+ r.checks.forEach(function(c){var d=document.createElement('div');d.className='check';var p=document.createElement('span');p.className='pill '+c.state;p.textContent=c.state.toUpperCase();var h=document.createElement('h3');h.textContent=c.name;var det=document.createElement('p');det.textContent=c.detail;d.appendChild(p);d.appendChild(h);d.appendChild(det);if(c.fix){var f=document.createElement('p');var b=document.createElement('strong');b.textContent='Fix: ';f.appendChild(b);f.appendChild(document.createTextNode(c.fix));d.appendChild(f)}box.appendChild(d)});
+ lastReport='Tracking Guard — Shopify & TikTok Checker\nSource: '+source+'\nScore: '+r.score+'/100\n'+r.checks.map(function(c){return '['+c.state.toUpperCase()+'] '+c.name+': '+c.detail+(c.fix?' Fix: '+c.fix:'')}).join('\n');
+ $('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setBusy(b,msg){$('run').disabled=b;$('sample').disabled=b;$('status').textContent=msg||''}
+$('run').addEventListener('click',function(){
+ var pasted=$('html').value.trim();
+ if(pasted){if(!looksHtml(pasted)){$('status').textContent='That does not look like page HTML. Paste the full homepage HTML, or enter a store URL.';return}setBusy(false,'Check complete.');render(analyze(pasted,null),'pasted HTML');return}
+ var u;try{u=normalizeUrl($('url').value)}catch(e){$('status').textContent=e.message||'Enter a valid store URL.';return}
+ if(!u){$('status').textContent='Enter a store URL or paste page HTML first.';return}
+ $('url').value=u.href;setBusy(true,'Reading '+u.hostname+' …');
+ getHtml(u).then(function(html){setBusy(false,'Check complete.');render(analyze(html,u),u.href)}).catch(function(e){setBusy(false,e.message)});
+});
+$('sample').addEventListener('click',function(){
+ $('url').value='https://sample-store.myshopify.com';
+ $('html').value='<!doctype html><html><head><script src="https://cdn.shopify.com/s/files/1/0000/theme.js"><\/script><script>window.Shopify={theme:{name:"Dawn"}};ShopifyAnalytics={};<\/script><script>var ttq=window.ttq||[];ttq.load=function(e){var s=document.createElement("script");s.src="https://analytics.tiktok.com/i18n/pixel/events.js?sdkid="+e;document.head.appendChild(s)};ttq.load("C1234567890ABCDEF");ttq.page();ttq.track("ViewContent",{content_id:"123",value:49,currency:"USD"});ttq.track("AddToCart",{value:49,currency:"USD"});<\/script><script>gtag("config","G-ABC1234567");<\/script></head><body><a href="/cart">Cart</a></body></html>';
+ $('status').textContent='Sample loaded — running check.';render(analyze($('html').value,normalizeUrl($('url').value)),'sample store');
+});
+$('clear').addEventListener('click',function(){$('url').value='';$('html').value='';$('results').hidden=true;$('status').textContent='';lastReport='';$('url').focus()});
+$('copy').addEventListener('click',function(){if(!lastReport)return;function done(){$('status').textContent='Report copied.'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastReport).then(done).catch(function(){fallback()})}else fallback();function fallback(){var t=document.createElement('textarea');t.value=lastReport;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){$('status').textContent='Copy failed — select the results manually.'}t.remove()}});
+$('url').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('run').click()}});
+</script>
+</body>
+</html>
