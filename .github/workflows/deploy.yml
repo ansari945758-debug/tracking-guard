@@ -68,10 +68,7 @@ jobs:
                   print('added checker to sitemap')
           PY
           test -f _site/shopify-tiktok-checker/index.html
-      # Custom domain serves at root: absolute paths must not be prefixed.
-        run: |
-          REPO="${{ github.event.repository.name }}"
-          find _site -name '*.html' -exec sed -i "s|href=\"/|href=\"/$REPO/|g; s|src=\"/|src=\"/$REPO/|g" {} +
+          grep -q 'shopify-tiktok-checker' _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
