@@ -31,6 +31,8 @@ jobs:
             fi
           fi
           ls -la _site
+          mkdir -p _site/mergeguard
+          cp mergeguard/index.html _site/mergeguard/index.html
       - name: Fix absolute paths for Pages subpath
         run: |
           python3 - <<'PY'
