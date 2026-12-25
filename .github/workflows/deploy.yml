@@ -18,6 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test Shopify TikTok checker
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path('shopify-tiktok-checker/index.html').read_text()
+          for needle in ['id="run"', 'id="sample"', 'ttq.load', 'ViewContent', 'cdn.shopify.com', 'Copy report']:
+              assert needle in s, needle
+          scripts = re.findall(r'<script>(.*?)</script>', s, re.S)
+          assert scripts, 'checker script missing'
+          pathlib.Path('/tmp/checker.js').write_text(scripts[-1])
+          print('checker content checks passed')
+          PY
+          node --check /tmp/checker.js
+          echo "checker JavaScript syntax OK"
       - name: Unzip site files
         run: |
           mkdir -p _site
@@ -33,27 +47,31 @@ jobs:
           ls -la _site
           mkdir -p _site/mergeguard
           cp mergeguard/index.html _site/mergeguard/index.html
+          mkdir -p _site/shopify-tiktok-checker
+          cp shopify-tiktok-checker/index.html _site/shopify-tiktok-checker/index.html
+          python3 - <<'PY'
+          import pathlib
+          banner = '<section style="max-width:980px;margin:28px auto;padding:0 18px"><div style="background:#0d1b2e;color:#fff;border-radius:16px;padding:24px"><h2 style="margin:0 0 8px">New: Shopify &amp; TikTok Pixel Checker</h2><p style="margin:0 0 16px;color:#cbd5e1">Verify your Shopify store, TikTok pixel ID and commerce events free in seconds.</p><a href="/shopify-tiktok-checker/" style="display:inline-block;background:#f5a400;color:#1a1200;font-weight:800;padding:12px 20px;border-radius:10px;text-decoration:none">Check my store</a></div></section>'
+          for name in ['_site/index.html', '_site/free-tools/index.html']:
+              p = pathlib.Path(name)
+              if p.exists():
+                  s = p.read_text(errors='ignore')
+                  if 'shopify-tiktok-checker' not in s and '</body>' in s:
+                      p.write_text(s.replace('</body>', banner + '</body>', 1))
+                      print('linked checker from', name)
+          sm = pathlib.Path('_site/sitemap.xml')
+          if sm.exists():
+              s = sm.read_text(errors='ignore')
+              if 'shopify-tiktok-checker' not in s and '</urlset>' in s:
+                  entry = '<url><loc>https://tracking-guard.com/shopify-tiktok-checker/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>'
+                  sm.write_text(s.replace('</urlset>', entry + '</urlset>', 1))
+                  print('added checker to sitemap')
+          PY
+          test -f _site/shopify-tiktok-checker/index.html
       - name: Fix absolute paths for Pages subpath
         run: |
-          python3 - <<'PY'
-          import os, re
-          ver = os.environ.get('GITHUB_SHA', 'dev')[:7]
-          shim = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!h)return;var o=h;h=h.replace(/^(\.\/)?tracking-guard\//,"/tracking-guard/");h=h.replace(/^(\/tracking-guard)+\//,"/tracking-guard/");if(h.charAt(0)==="/"&&h.charAt(1)!=="/"&&h.indexOf("/tracking-guard/")!==0){h="/tracking-guard"+h;}if(h!==o)a.setAttribute("href",h);},true);</script>'
-          for root, dirs, files in os.walk('_site'):
-              for f in files:
-                  if f.endswith('.html'):
-                      p = os.path.join(root, f)
-                      depth = os.path.relpath(root, '_site')
-                      prefix = './' if depth == '.' else '../' * len(depth.split(os.sep))
-                      s = open(p, encoding='utf-8', errors='ignore').read()
-                      s = re.sub(r'(href|src|action)="/(?!/)', r'\1="' + prefix, s)
-                      s = re.sub(r'((?:src|href)="[^"]+\.(?:js|css))"', r'\1?v=' + ver + '"', s)
-                      if '</body>' in s:
-                          s = s.replace('</body>', shim + '</body>', 1)
-                      else:
-                          s = s + shim
-                      open(p, 'w', encoding='utf-8').write(s)
-          PY
+          REPO="${{ github.event.repository.name }}"
+          find _site -name '*.html' -exec sed -i "s|href=\"/|href=\"/$REPO/|g; s|src=\"/|src=\"/$REPO/|g" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
