@@ -56,8 +56,8 @@ jobs:
               p = pathlib.Path(name)
               if p.exists():
                   s = p.read_text(errors='ignore')
-                  if 'shopify-tiktok-checker' not in s and '</body>' in s:
-                      p.write_text(s.replace('</body>', banner + '</body>', 1))
+                  if 'shopify-tiktok-checker' not in s and ('</main>' in s or '</body>' in s):
+                      p.write_text(s.replace('</main>', banner + '</main>', 1) if '</main>' in s else s.replace('</body>', banner + '</body>', 1))
                       print('linked checker from', name)
           sm = pathlib.Path('_site/sitemap.xml')
           if sm.exists():
@@ -68,7 +68,7 @@ jobs:
                   print('added checker to sitemap')
           PY
           test -f _site/shopify-tiktok-checker/index.html
-      - name: Fix absolute paths for Pages subpath
+      # Custom domain serves at root: absolute paths must not be prefixed.
         run: |
           REPO="${{ github.event.repository.name }}"
           find _site -name '*.html' -exec sed -i "s|href=\"/|href=\"/$REPO/|g; s|src=\"/|src=\"/$REPO/|g" {} +
